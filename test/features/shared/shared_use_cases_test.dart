@@ -251,7 +251,7 @@ void main() {
           fileBytes: sampleBytes,
           fileName: 'user.jpg',
         );
-        expect(avatarResult.url, contains('/avatars/user.jpg'));
+        expect(avatarResult.url, contains('/customers/user.jpg'));
 
         final taskResult = await manageMediaUploads.uploadTaskEvidencePhoto(
           fileBytes: sampleBytes,
