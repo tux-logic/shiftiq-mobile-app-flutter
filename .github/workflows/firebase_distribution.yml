@@ -1,6 +1,10 @@
 name: Build & Distribute Release APK
 
 on:
+  push:
+    branches:
+      - main
+      - develop
   release:
     types: [published]
   workflow_dispatch:
@@ -38,15 +42,34 @@ jobs:
         id: version
         shell: bash
         run: |
-          RAW_TAG="${{ github.event.release.tag_name }}"
-          CLEAN_NAME="${RAW_TAG#v}"
-          if [[ "$CLEAN_NAME" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "build_name=$CLEAN_NAME" >> "$GITHUB_OUTPUT"
-            echo "apk_tag=$RAW_TAG" >> "$GITHUB_OUTPUT"
+          RUN_NUM="${{ github.run_number }}"
+          REF_NAME="${{ github.ref_name }}"
+
+          if [[ "$REF_NAME" == "develop" ]]; then
+            BUILD_NAME="1.0.${RUN_NUM}-develop"
+            APK_TAG="1.0.${RUN_NUM}-develop"
+          elif [[ "$REF_NAME" == "main" ]]; then
+            BUILD_NAME="1.0.${RUN_NUM}"
+            APK_TAG="1.0.${RUN_NUM}"
+          elif [[ "${{ github.event_name }}" == "release" ]]; then
+            RAW_TAG="${{ github.event.release.tag_name }}"
+            CLEAN_NAME="${RAW_TAG#v}"
+            if [[ "$CLEAN_NAME" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              BUILD_NAME="$CLEAN_NAME"
+              APK_TAG="$RAW_TAG"
+            else
+              BUILD_NAME="1.0.${RUN_NUM}"
+              APK_TAG="1.0.${RUN_NUM}"
+            fi
           else
-            echo "build_name=0.1.0" >> "$GITHUB_OUTPUT"
-            echo "apk_tag=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+            BUILD_NAME="1.0.${RUN_NUM}-${REF_NAME}"
+            APK_TAG="1.0.${RUN_NUM}-${REF_NAME}"
           fi
+
+          echo "build_name=$BUILD_NAME" >> "$GITHUB_OUTPUT"
+          echo "apk_tag=$APK_TAG" >> "$GITHUB_OUTPUT"
+          echo "Resolved versionName (build_name): $BUILD_NAME"
+          echo "Resolved versionCode (build_number): $RUN_NUM"
 
       - name: Build Release APK
         run: |
@@ -70,4 +93,4 @@ jobs:
           serviceCredentialsFileContent: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           groups: testers
           file: build/app/outputs/flutter-apk/app-release.apk
-          releaseNotes: "Release ${{ steps.version.outputs.apk_tag }} (build #${{ github.run_number }})"
+          releaseNotes: "Build #${{ github.run_number }} (${{ steps.version.outputs.build_name }}) - Rama: ${{ github.ref_name }} - Commit: ${{ github.sha }}"
