@@ -2,19 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:shiftiq_mobile_app_flutter/core/theme.dart';
 
 enum LogoSize {
-  small(44, 18, 12),
-  medium(72, 26, 14),
-  large(96, 32, 16);
+  small(44, 48, 12),
+  medium(72, 64, 14),
+  large(96, 80, 16);
 
   final double boxSize;
-  final double titleSize;
+  final double bannerHeight;
   final double subtitleSize;
 
-  const LogoSize(this.boxSize, this.titleSize, this.subtitleSize);
+  const LogoSize(this.boxSize, this.bannerHeight, this.subtitleSize);
 }
 
-/// Official ShiftIQ Workshop branded logo with modern automotive engineering aesthetics.
+/// Official ShiftIQ Workshop branded logo using the official app icon
+/// and ShiftIQ company logo assets.
 class ShiftIqLogo extends StatelessWidget {
+  static const String appIconAsset = 'assets/images/app_icon.png';
+  static const String companyLogoAsset = 'assets/images/shiftiq_company_logo.png';
+
   final LogoSize size;
   final bool showText;
   final bool isDark;
@@ -32,52 +36,37 @@ class ShiftIqLogo extends StatelessWidget {
       width: size.boxSize,
       height: size.boxSize,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            ShiftIQColors.primaryBlue,
-            Color(0xFF0F172A),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(size.boxSize * 0.25),
-        border: Border.all(
-          color: ShiftIQColors.accentSkyBlue.withAlpha(120),
-          width: 1.5,
-        ),
+        borderRadius: BorderRadius.circular(size.boxSize * 0.24),
         boxShadow: [
           BoxShadow(
-            color: ShiftIQColors.accentSkyBlue.withAlpha(50),
-            blurRadius: 16,
-            offset: const Offset(0, 6),
+            color: ShiftIQColors.accentSkyBlue.withAlpha(45),
+            blurRadius: 14,
+            offset: const Offset(0, 5),
           ),
           BoxShadow(
             color: Colors.black.withAlpha(40),
             blurRadius: 8,
-            offset: const Offset(0, 4),
+            offset: const Offset(0, 3),
           ),
         ],
       ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          // Background subtle diagnostic grid/pulse
-          Positioned(
-            right: 4,
-            bottom: 4,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(size.boxSize * 0.24),
+        child: Image.asset(
+          appIconAsset,
+          width: size.boxSize,
+          height: size.boxSize,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => Container(
+            color: ShiftIQColors.primaryBlue,
+            alignment: Alignment.center,
             child: Icon(
-              Icons.sensors,
-              size: size.boxSize * 0.35,
-              color: ShiftIQColors.accentSkyBlue.withAlpha(60),
+              Icons.car_repair,
+              color: Colors.white,
+              size: size.boxSize * 0.55,
             ),
           ),
-          // Core automotive car repair icon
-          Icon(
-            Icons.car_repair,
-            color: Colors.white,
-            size: size.boxSize * 0.55,
-          ),
-        ],
+        ),
       ),
     );
 
@@ -87,49 +76,28 @@ class ShiftIqLogo extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        iconBox,
-        const SizedBox(height: 14),
-        RichText(
-          textAlign: TextAlign.center,
-          text: TextSpan(
-            style: TextStyle(
-              fontSize: size.titleSize,
-              fontWeight: FontWeight.bold,
-              color: isDark ? Colors.white : ShiftIQColors.primaryBlue,
-              letterSpacing: -0.5,
-            ),
-            children: [
-              const TextSpan(text: 'Shift'),
-              const TextSpan(
-                text: 'IQ',
-                style: TextStyle(
-                  color: ShiftIQColors.accentSkyBlue,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-              TextSpan(
-                text: ' Workshop',
-                style: TextStyle(
-                  fontSize: size.titleSize * 0.82,
-                  fontWeight: FontWeight.w500,
-                  color: isDark ? Colors.white70 : ShiftIQColors.graphiteText,
-                ),
+        Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withAlpha(35),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
               ),
             ],
           ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          'Gestión Inteligente de Talleres Automotrices',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: size.subtitleSize,
-            color: isDark ? Colors.white60 : const Color(0xFF64748B),
-            fontWeight: FontWeight.w400,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(14),
+            child: Image.asset(
+              companyLogoAsset,
+              height: size.bannerHeight,
+              fit: BoxFit.contain,
+              errorBuilder: (_, _, _) => iconBox,
+            ),
           ),
         ),
       ],
     );
   }
 }
-
