@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:shiftiq_mobile_app_flutter/core/theme.dart';
 
 enum LogoSize {
-  small(44, 48, 12),
-  medium(72, 64, 14),
-  large(96, 80, 16);
+  small(52, 34, 12),
+  medium(72, 46, 14),
+  large(96, 58, 16);
 
   final double boxSize;
   final double bannerHeight;
@@ -76,24 +76,26 @@ class ShiftIqLogo extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
+        iconBox,
+        const SizedBox(height: 10),
         Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withAlpha(35),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
+                blurRadius: 10,
+                offset: const Offset(0, 3),
               ),
             ],
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             child: Image.asset(
               companyLogoAsset,
               height: size.bannerHeight,
               fit: BoxFit.contain,
-              errorBuilder: (_, _, _) => iconBox,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
             ),
           ),
         ),
