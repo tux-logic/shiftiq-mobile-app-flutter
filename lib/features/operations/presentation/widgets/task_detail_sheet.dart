@@ -285,6 +285,8 @@ class _TaskDetailSheetState extends State<TaskDetailSheet> {
                         const SizedBox(height: 8),
                         Text(
                           task.description,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
@@ -806,6 +808,8 @@ class _ProductLineTile extends StatelessWidget {
                   children: [
                     Text(
                       product.productName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -815,6 +819,8 @@ class _ProductLineTile extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       '${product.quantity} unid · ${product.formattedUnitPrice} c/u',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontSize: 12,
                         color: Color(0xFF64748B),
@@ -823,6 +829,7 @@ class _ProductLineTile extends StatelessWidget {
                   ],
                 ),
               ),
+              const SizedBox(width: 8),
               Text(
                 product.formattedTotal,
                 style: const TextStyle(
