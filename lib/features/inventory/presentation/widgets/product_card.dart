@@ -96,6 +96,8 @@ class ProductCard extends StatelessWidget {
               // Product Name
               Text(
                 product.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.bold,

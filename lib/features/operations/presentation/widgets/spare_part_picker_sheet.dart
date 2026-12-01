@@ -343,6 +343,8 @@ class _SparePartPickerSheetState extends State<SparePartPickerSheet> {
                     children: [
                       Text(
                         product.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
@@ -354,6 +356,8 @@ class _SparePartPickerSheetState extends State<SparePartPickerSheet> {
                       const SizedBox(height: 4),
                       Text(
                         '${product.sku} · ${product.category}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           fontSize: 12,
                           color: Color(0xFF64748B),
