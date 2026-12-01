@@ -337,6 +337,8 @@ class _ServicesCatalogPageState extends State<ServicesCatalogPage> {
                                       children: [
                                         Text(
                                           service.name,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
                                           style: const TextStyle(
                                             fontSize: 14.5,
                                             fontWeight: FontWeight.w700,
